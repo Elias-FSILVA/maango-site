@@ -11,3 +11,6 @@ gsap.defaults({ ease: 'expo.out', duration: 0.8 })
 export const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 export const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches
 export { gsap, ScrollTrigger, SplitText, MorphSVGPlugin, useGSAP }
+
+// Instância do Lenis compartilhada (null quando a rolagem suave está desligada)
+export const lenisRef = { current: null }
