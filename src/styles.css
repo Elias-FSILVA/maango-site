@@ -160,6 +160,20 @@ a{color:inherit}
 @media (max-width:640px){.phone{scale:.8}.tbl__row{grid-template-columns:.8fr 1.4fr 1.1fr;font-size:13px;padding:10px 6px}.hub__n{font-size:12px;padding:6px 10px}.svc__body p{padding-left:4px}}
 }
 
+
+/* barra de rolagem personalizada (só mouse/trackpad; nativa estilizada como reserva) */
+html{scrollbar-color:var(--color-leaf) transparent}
+html.has-mbar{scrollbar-width:none}
+html.has-mbar::-webkit-scrollbar{display:none}
+html.is-dragging,html.is-dragging *{user-select:none;cursor:grabbing!important}
+.mbar{position:fixed;right:4px;top:10px;bottom:10px;width:16px;z-index:60;cursor:pointer;opacity:0;transition:opacity .4s ease}
+.mbar::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;translate:-50% 0;border-radius:2px;background:rgba(20,48,43,.1);transition:width .25s var(--ease-out)}
+.mbar.is-on,.mbar:hover{opacity:1;transition-duration:.15s}
+.mbar__thumb{--c:#4F8F3A;position:absolute;left:50%;top:0;width:6px;margin-left:-3px;border-radius:99px;background:var(--c);cursor:grab;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--c) 70%,transparent);transition:width .25s var(--ease-out),margin .25s var(--ease-out)}
+.mbar:hover .mbar__thumb,.mbar.is-drag .mbar__thumb{width:10px;margin-left:-5px}
+.mbar.is-drag .mbar__thumb{cursor:grabbing}
+.mbar__leaf{position:absolute;left:50%;top:-13px;width:16px;height:14px;margin-left:-2px;fill:#4F8F3A;transform-origin:10% 100%;pointer-events:none}
+
 /* sem JS: tudo visível; reduzido: nada se move */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
